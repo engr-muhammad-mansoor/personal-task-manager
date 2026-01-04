@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - The Task Manager</title>
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: plum;
+    }
+    .login-container {
+      max-width: 400px;
+      margin: 100px auto;
+      padding: 30px;
+      background-color: navajowhite;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-container">
+  <h3 class="text-center">Login</h3>
+  <form id="loginForm">
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input type="email" class="form-control" id="email" name="email" required>
+    </div>
+    <div class="mb-3">
+      <label for="password" class="form-label">Password</label>
+      <input type="password" class="form-control" id="password" name="password" required>
+    </div>
+    <div class="mb-3 form-check">
+      <input type="checkbox" class="form-check-input" id="rememberMe" name="rememberMe">
+      <label class="form-check-label" for="rememberMe">Remember me</label>
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Login</button>
+  </form>
+  <div id="error-message" class="text-danger mt-3" style="display: none;"></div>
+
+  <div class="text-center mt-3">
+    <a href="forgot-password.html">Forgot Password?</a>
+  </div>
+</div>
+
+<!-- JavaScript to handle form validation and AJAX submission -->
+<script src="js/bootstrap.bundle.min.js"></script>
+<script>
+  // Form validation and AJAX submission
+  document.getElementById('loginForm').addEventListener('submit', function(event) {
+    event.preventDefault();  // Prevent the form from submitting normally
+
+    // Get form values
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    // Validate form
+    if (email === "" || password === "") {
+      document.getElementById('error-message').innerText = "Both fields are required!";
+      document.getElementById('error-message').style.display = "block";
+      return;
+    } else {
+      document.getElementById('error-message').style.display = "none";
+    }
+
+    // AJAX request (you can replace the URL with your backend API endpoint)
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "/api/auth/login", true);
+    xhr.setRequestHeader("Content-Type", "application/json");
+
+    xhr.onload = function() {
+      if (xhr.status === 200) {
+        // Parse the response JSON to get the token
+        const response = JSON.parse(xhr.responseText);
+        const token = response.token;  // Get the token from the response
+
+        // Store the token in localStorage (or sessionStorage)
+        localStorage.setItem('token', token);
+
+          window.location.href = 'dashboard.html'
+      } else {
+        document.getElementById('error-message').innerText = "Invalid email or password!";
+        document.getElementById('error-message').style.display = "block";
+      }
+    };
+
+    xhr.onerror = function() {
+      document.getElementById('error-message').innerText = "An error occurred!";
+      document.getElementById('error-message').style.display = "block";
+    };
+
+    // Send form data as JSON
+    const data = JSON.stringify({
+      email: email,
+      password: password
+    });
+    xhr.send(data);
+  });
+</script>
+
+</body>
+</html>

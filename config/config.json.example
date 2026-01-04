@@ -1,0 +1,10 @@
+{
+  "development": {
+    "username": "your_database_username",
+    "password": "your_database_password",
+    "database": "task_manager_db",
+    "host": "localhost",
+    "dialect": "mysql"
+  }
+}
+

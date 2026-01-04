@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reset Password - The Task Manager</title>
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: plum;
+    }
+    .reset-password-container {
+      max-width: 400px;
+      margin: 100px auto;
+      padding: 30px;
+      background-color: navajowhite;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body>
+
+<div class="reset-password-container">
+  <h3 class="text-center">Reset Password</h3>
+  <form id="resetPasswordForm">
+    <div class="mb-3">
+      <label for="token" class="form-label">Reset Token</label>
+      <input type="text" class="form-control" id="token" name="token" required>
+    </div>
+    <div class="mb-3">
+      <label for="newPassword" class="form-label">New Password</label>
+      <input type="password" class="form-control" id="newPassword" name="newPassword" required>
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Reset Password</button>
+  </form>
+  <div id="error-message" class="text-danger mt-3" style="display: none;"></div>
+  <div id="success-message" class="text-success mt-3" style="display: none;"></div>
+</div>
+
+<!-- JavaScript to handle form validation and AJAX submission -->
+<script src="js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById('resetPasswordForm').addEventListener('submit', function(event) {
+    event.preventDefault();  // Prevent the form from submitting normally
+
+    // Get form values
+    const token = document.getElementById('token').value;
+    const newPassword = document.getElementById('newPassword').value;
+
+    // Validate form
+    if (token === "" || newPassword === "") {
+      document.getElementById('error-message').innerText = "Both fields are required!";
+      document.getElementById('error-message').style.display = "block";
+      document.getElementById('success-message').style.display = "none";
+      return;
+    } else {
+      document.getElementById('error-message').style.display = "none";
+    }
+
+    // AJAX request to reset the password
+    const xhr = new XMLHttpRequest();
+    xhr.open("PUT", "/api/auth/reset-password", true);
+    xhr.setRequestHeader("Content-Type", "application/json");
+
+    xhr.onload = function() {
+      const response = JSON.parse(xhr.responseText);
+
+      if (xhr.status === 200 && response.message) {
+        // Success: Password reset successful
+        document.getElementById('success-message').innerText = response.message;
+        document.getElementById('success-message').style.display = "block";
+        document.getElementById('error-message').style.display = "none";
+        setTimeout(function() {
+          window.location.href = "login.html";  // Redirect to login page after reset
+        }, 3000);
+      } else if (xhr.status === 400 && response.error) {
+        // Error: Invalid or expired token
+        document.getElementById('error-message').innerText = response.message;
+        document.getElementById('error-message').style.display = "block";
+        document.getElementById('success-message').style.display = "none";
+      }
+      else if (xhr.status === 500 && response.error) {
+        // Error: Invalid or expired token
+        document.getElementById('error-message').innerText = response.error;
+        document.getElementById('error-message').style.display = "block";
+        document.getElementById('success-message').style.display = "none";
+      }
+    };
+
+    xhr.onerror = function() {
+      document.getElementById('error-message').innerText = "An unexpected error occurred!";
+      document.getElementById('error-message').style.display = "block";
+      document.getElementById('success-message').style.display = "none";
+    };
+
+    // Send token and new password as JSON
+    const data = JSON.stringify({ token: token, newPassword: newPassword });
+    xhr.send(data);
+  });
+</script>
+
+</body>
+</html>

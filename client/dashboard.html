@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Task Manager</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet"/>
+    <style>
+        body {
+            background-color: lightcoral;
+        }
+    </style>
+</head>
+<body>
+<div class="container mt-5">
+    <h1 class="mb-4">Task Manager</h1>
+
+    <!-- Task Dashboard -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <h5>Total Tasks: <span id="totalTasks">0</span></h5>
+        </div>
+        <div class="col-md-4">
+            <h5>Completed Tasks: <span id="completedTasks">0</span></h5>
+        </div>
+        <div class="col-md-4">
+            <h5>Pending Tasks: <span id="pendingTasks">0</span></h5>
+        </div>
+    </div>
+
+    <!-- Filter and Sort Options -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <label class="form-label" for="filterStatus">Filter by Status</label>
+            <select class="form-select" id="filterStatus">
+                <option value="all">All</option>
+                <option value="completed">Completed</option>
+                <option value="pending">Pending</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="sortTasks">Sort By</label>
+            <select class="form-select" id="sortTasks">
+                <option value="priority">Priority</option>
+                <option value="due_date">Due Date</option>
+                <option value="created_at">Creation Date</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="sortOrder">Sort Order</label>
+            <select class="form-select" id="sortOrder">
+                <option value="asc">Ascending</option>
+                <option value="desc">Descending</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Create Task Button -->
+    <button class="btn btn-success mb-4" data-bs-target="#taskModal" data-bs-toggle="modal" id="createTaskBtn">Create
+        Task
+    </button>
+
+    <!-- Task List Table -->
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>Task</th>
+            <th>Priority</th>
+            <th>Due Date</th>
+            <th>Completed On</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody id="taskList"></tbody>
+    </table>
+
+    <!-- Add/Edit Task Modal -->
+    <div aria-hidden="true" aria-labelledby="taskModalLabel" class="modal fade" id="taskModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="taskModalLabel">Add Task</h5>
+                    <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="taskForm">
+                        <input id="taskId" type="hidden">
+                        <div class="mb-3">
+                            <label class="form-label" for="task">Task</label>
+                            <input class="form-control" id="task" required type="text">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="priority">Priority</label>
+                            <select class="form-select" id="priority" required>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="due_date">Due Date</label>
+                            <input class="form-control" id="due_date" name="due_date" type="datetime-local">
+                        </div>
+                        <button class="btn btn-primary" type="submit">Save</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Button -->
+    <button class="btn btn-danger mt-4" id="logoutBtn">Logout</button>
+</div>
+
+<script src="js/jquery-3.7.1.min.js"></script>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
