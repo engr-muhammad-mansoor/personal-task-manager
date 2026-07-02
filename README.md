@@ -80,7 +80,7 @@ Before you begin, ensure you have the following installed:
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/personal-task-manager.git
+   git clone https://github.com/engr-muhammad-mansoor/personal-task-manager.git
    cd personal-task-manager
    ```
 
@@ -297,8 +297,8 @@ This project is licensed under the ISC License.
 
 **Engr. M. Mansoor**
 
-- GitHub: [@yourusername](https://github.com/yourusername)
-- LinkedIn: [Your LinkedIn Profile](https://linkedin.com/in/yourprofile)
+- GitHub: [@engr-muhammad-mansoor](https://github.com/engr-muhammad-mansoor)
+- LinkedIn: [engr-m-mansoor](https://www.linkedin.com/in/engr-m-mansoor)
 
 ## 🙏 Acknowledgments
 
